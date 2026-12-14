@@ -15,8 +15,10 @@ export const siteConfig = {
   // e atualize este valor para "/images/dra-rita.jpg".
   portraitUrl: null as string | null,
   social: {
-    instagram: "https://instagram.com",
-    youtube: "https://youtube.com",
+    instagram: "https://www.instagram.com/ritagalvao_advogada/",
+    youtube: "https://www.youtube.com/watch?v=FReeuIuHoko",
+    linktree: "https://linktr.ee/Ritagalvao_advogada",
+    confraria: "https://www.cjnegras.com/",
   },
   seoKeywords:
     "Advogada em Belo Horizonte, Direito de Família BH, Advocacia Feminista MG, Direitos Humanos, Igualdade Racial, ECA, Dra. Rita Galvão, OAB/MG 184.815",
@@ -55,36 +57,78 @@ export const education = [
   },
 ] as const;
 
-export const mediaHighlights = [
+export type MediaHighlight = {
+  outlet: string;
+  category: string;
+  title: string;
+  description: string;
+  url: string;
+  ctaLabel: string;
+  kind: "tv" | "video" | "community" | "mic";
+};
+
+export const mediaHighlights: MediaHighlight[] = [
   {
-    outlet: "TV Globo",
-    category: "Entrevista na Televisão",
-    title: "Análises jurídicas e direitos fundamentais em pauta",
+    outlet: "TV Globo · Globoplay",
+    category: "Televisão",
+    title: "CJNEGRAS no Rolê nas Gerais",
     description:
-      "Participações em telejornais e reportagens especiais traduzindo direitos do cidadão, enfrentamento ao racismo e proteção à mulher em linguagem clara.",
+      "Participação no programa Rolê nas Gerais (TV Globo Minas / Globoplay), destacando a atuação da Confraria das Juristas Negras e a promoção da equidade racial.",
+    url: "https://globoplay.globo.com/v/12592781/",
+    ctaLabel: "Assistir no Globoplay",
+    kind: "tv",
   },
   {
-    outlet: "Rádio TMC",
-    category: "Entrevista em Rádio",
-    title: "Orientação jurídica acessível para o dia a dia",
+    outlet: "YouTube · Episódio 05",
+    category: "Entrevista",
+    title: "Racismo estrutural e o empreendedorismo das mulheres negras",
     description:
-      "Conversas ao vivo esclarecendo dúvidas sobre Direito de Família, direitos trabalhistas e cidadania sem juridiquês.",
+      "Análise jurídica e social conduzida pela Dra. Rita Galvão sobre direitos, barreiras estruturais e autonomia econômica de mulheres negras.",
+    url: "https://www.youtube.com/watch?v=FReeuIuHoko",
+    ctaLabel: "Assistir no YouTube",
+    kind: "video",
   },
   {
-    outlet: "Conferências da OAB",
-    category: "Palestras e Painéis",
-    title: "Igualdade racial, educação jurídica e defesa da mulher",
+    outlet: "Conexão Caixa · YouTube",
+    category: "Painel",
+    title: "Juristas Negras no Direito",
     description:
-      "Atuação como palestrante e debatedora em eventos institucionais da OAB/MG, comissões temáticas e encontros jurídicos.",
+      "Debate sobre representatividade, acesso à Justiça e o papel transformador das juristas negras na advocacia contemporânea.",
+    url: "https://www.youtube.com/watch?v=y8dgTBLm4Co",
+    ctaLabel: "Assistir no YouTube",
+    kind: "video",
   },
   {
-    outlet: "Tribunal das Minúsculas Causas",
-    category: "Quadro Educativo",
-    title: "Educação em direitos com leveza e rigor técnico",
+    outlet: "Direito Autônomo · YouTube",
+    category: "Entrevista",
+    title: "Direito Autônomo — Episódio 6",
     description:
-      "Participações em quadros educativos voltados a aproximar o Direito da realidade prática de famílias, estudantes e comunidades.",
+      "Conversa direta sobre prática jurídica, cidadania e tradução de direitos para o cotidiano sem juridiquês.",
+    url: "https://youtu.be/Ri-s0g2MLHk",
+    ctaLabel: "Assistir no YouTube",
+    kind: "video",
   },
-] as const;
+  {
+    outlet: "Confraria das Juristas Negras",
+    category: "Institucional",
+    title: "Atuação coletiva em equidade racial e Direitos Humanos",
+    description:
+      "Presença ativa na CJNEGRAS e em conferências da OAB, fortalecendo educação jurídica antirracista e defesa da mulher.",
+    url: "https://www.cjnegras.com/",
+    ctaLabel: "Conhecer a CJNEGRAS",
+    kind: "community",
+  },
+  {
+    outlet: "Rádio TMC, OAB e Educação Jurídica",
+    category: "Imprensa & Eventos",
+    title: "Entrevistas, conferências e Tribunal das Minúsculas Causas",
+    description:
+      "Participações na Rádio TMC, palestras em eventos da OAB/MG e quadros educativos aproximando o Direito da população.",
+    url: "https://www.instagram.com/ritagalvao_advogada/",
+    ctaLabel: "Acompanhar no Instagram",
+    kind: "mic",
+  },
+];
 
 export const faqItems = [
   {

@@ -198,6 +198,16 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                     Perguntas frequentes
                   </Link>
                 </li>
+                <li>
+                  <a
+                    href={siteConfig.social.confraria}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-accent"
+                  >
+                    Confraria das Juristas Negras
+                  </a>
+                </li>
               </ul>
             </div>
           </div>

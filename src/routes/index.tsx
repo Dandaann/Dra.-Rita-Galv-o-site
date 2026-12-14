@@ -1,5 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Award, CheckCircle2, ChevronRight, Clock, MapPin, Mic, Tv } from "lucide-react";
+import {
+  ArrowUpRight,
+  Award,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  MapPin,
+  Mic,
+  PlayCircle,
+  Tv,
+  Users,
+} from "lucide-react";
 import { useState } from "react";
 import { AreaIcon } from "@/components/AreaIcon";
 import { AfroGeometricDivider, AfroWatermark, RGEmblem } from "@/components/BrandMotifs";
@@ -351,30 +362,42 @@ function Index() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {mediaHighlights.map((item) => (
-              <article
-                key={item.outlet}
-                className="flex flex-col justify-between rounded-sm border border-white/12 bg-navy-soft/80 p-7"
+              <a
+                key={item.title}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col justify-between rounded-sm border border-white/12 bg-navy-soft/80 p-7 transition-colors hover:border-accent/60 hover:bg-navy-soft"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-sm font-semibold text-accent">{item.outlet}</span>
+                    <span className="text-xs font-semibold text-accent">{item.outlet}</span>
                     <span className="inline-flex items-center gap-1.5 rounded-sm bg-white/8 px-2.5 py-1 text-xs text-white/80">
-                      {item.outlet.includes("TV") || item.outlet.includes("Tribunal") ? (
-                        <Tv className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                      ) : (
+                      {item.kind === "tv" && <Tv className="h-3.5 w-3.5 text-accent" aria-hidden="true" />}
+                      {item.kind === "video" && (
+                        <PlayCircle className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                      )}
+                      {item.kind === "community" && (
+                        <Users className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                      )}
+                      {item.kind === "mic" && (
                         <Mic className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                       )}
                       {item.category}
                     </span>
                   </div>
-                  <h3 className="mt-4 font-display text-2xl font-medium text-white">
+                  <h3 className="mt-4 font-display text-xl leading-snug font-medium text-white group-hover:text-accent">
                     {item.title}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-white/75">{item.description}</p>
                 </div>
-              </article>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-accent">
+                  <span>{item.ctaLabel}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </a>
             ))}
           </div>
 
