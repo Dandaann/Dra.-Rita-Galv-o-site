@@ -189,14 +189,14 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                   </li>
                 ))}
                 <li>
-                  <a href="/#na-midia" className="transition-colors hover:text-accent">
+                  <Link to="/" hash="na-midia" className="transition-colors hover:text-accent">
                     Na mídia e eventos
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/#faq" className="transition-colors hover:text-accent">
+                  <Link to="/" hash="faq" className="transition-colors hover:text-accent">
                     Perguntas frequentes
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
