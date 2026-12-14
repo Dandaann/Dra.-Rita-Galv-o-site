@@ -1,29 +1,28 @@
-# Welcome to your Lovable project
+# Dra. Rita Galvão — Advocacia
 
-This project was built with [Lovable](https://lovable.dev).
+Site institucional de advocacia desenvolvido pela **RaizDigital** com TanStack Start, React, TypeScript, Tailwind CSS e Supabase.
 
-## Build with Lovable
+## Stack
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- **Framework:** TanStack Start + TanStack Router + Vite
+- **UI:** React 19, Tailwind CSS v4 e Radix UI
+- **Banco / Backend:** Supabase + Drizzle ORM
+- **Testes e Qualidade:** Vitest, ESLint e Prettier
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Como rodar localmente
 
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Configure as variáveis de ambiente em `.env` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY` e `DATABASE_URL` para migrações) e execute:
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
 
-## Built with
+## Scripts disponíveis
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+- `bun run dev` — inicia o servidor de desenvolvimento
+- `bun run build` — gera o build de produção
+- `bun run preview` — pré-visualiza o build localmente
+- `bun run test` — executa os testes com Vitest
+- `bun run lint` — executa o ESLint
+- `bun run format` — formata o código com Prettier
